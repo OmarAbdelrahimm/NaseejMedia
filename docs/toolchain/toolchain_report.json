@@ -1,0 +1,83 @@
+{
+ "generated": "2026-12-03T17:29:32Z",
+ "checks": {
+  "python_imports": {
+   "ok": true,
+   "detail": "all pinned libraries import",
+   "versions": {
+    "numpy": "2.4.6",
+    "librosa": "0.11.0",
+    "pyloudnorm": "n/a",
+    "pedalboard": "0.9.26",
+    "pysubs2": "1.8.1",
+    "opentimelineio": "0.18.1"
+   }
+  },
+  "system_binaries": {
+   "ok": true,
+   "detail": "node v22.22.3; auto-editor /usr/local/bin/auto-editor",
+   "ffmpeg": "ffmpeg version N-47683-g0e8eb07980-static https://johnvansickle.com/ffmpeg/  Cop",
+   "node": "v22.22.3",
+   "autoEditor": "/usr/local/bin/auto-editor"
+  },
+  "librosa_beat_map": {
+   "ok": true,
+   "detail": "71.8 BPM, 209 beats, 228 onsets -> audio/beat_map_M01.json",
+   "bpm": 71.78,
+   "beats": 209,
+   "file": "episodes/EP-001/audio/beat_map_M01.json"
+  },
+  "pyloudnorm_itu1770": {
+   "ok": true,
+   "detail": "M01 integrated -20.81 LUFS, peak -6.02 dBFS",
+   "lufs": -20.81,
+   "peakDbfs": -6.02
+  },
+  "pedalboard_vo_chain": {
+   "ok": true,
+   "detail": "narration chain applied (85 Hz HPF, 2.6 kHz presence, 2.6:1 comp, 5% plate)",
+   "rmsChangeDb": -0.87,
+   "file": "episodes/EP-001/audio/stems/PROOF_L1_vo_chain.wav"
+  },
+  "ffmpeg_silence_trim": {
+   "ok": true,
+   "detail": "trimmed 8.88s -> 6.92s (saved 1.96s)",
+   "stderr": "o/stems/PROOF_L2_autotrim.wav':\n  Metadata:\n    ISFT            : Lavf58.24.100\n    Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s16, 768 kb/s\n    Metadata:\n      encoder         : Lavc58.42.100 pcm_s16le\nsize=     649kB time=00:00:06.92 bitrate= 768.1kbits/s speed= 844x    \nvideo:0kB audio:649kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.011740%",
+   "before": 8.88,
+   "after": 6.92
+  },
+  "pysubs2_rtl_srt": {
+   "ok": true,
+   "detail": "2-cue RTL sample SRT written",
+   "file": "episodes/EP-001/subtitles/proof_rtl_sample.srt",
+   "bytes": 173
+  },
+  "opentimelineio_handoff": {
+   "ok": false,
+   "detail": ".otio 18517 B; exports: otio",
+   "adapters": [
+    "fcpx_xml",
+    "cmx_3600",
+    "AAF",
+    "otio_json",
+    "otioz",
+    "otiod"
+   ],
+   "written": {
+    "otio": "episodes/EP-001/timeline/ep001_handoff.otio"
+   },
+   "clips": 8
+  }
+ },
+ "notes": [
+  "fcpx_xml export note: 'NoneType' object has no attribute 'get'",
+  "cmx_3600 export note: Only a single video track is supported, got: 0",
+  "AAF export note: Cannot find mob ID for clip Clip(\"vo-N1a · vo\", ExternalReference(\"episodes/EP-001/audio/stems/N1a_v5.wav\"), TimeRange(RationalTime(0, 30), RationalTime(1730, 30)), {}, [], [])"
+ ],
+ "summary": {
+  "passed": 7,
+  "failed": [
+   "opentimelineio_handoff"
+  ]
+ }
+}

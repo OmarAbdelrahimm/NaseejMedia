@@ -1,0 +1,87 @@
+{
+  "status": "UNVERIFIED",
+  "reviewOnly": true,
+  "video": "/home/user/NaseejMedia/episodes/SMOKE-000/renders/smoke_h.mp4",
+  "checks": [
+    {
+      "name": "dimensions",
+      "status": "PASS",
+      "detail": "1920x1080 (expected 1920x1080)"
+    },
+    {
+      "name": "frame-rate",
+      "status": "PASS",
+      "detail": "30.000 fps (expected 30)"
+    },
+    {
+      "name": "duration",
+      "status": "PASS",
+      "detail": "17.003s (expected 17.000s)"
+    },
+    {
+      "name": "video-codec",
+      "status": "PASS",
+      "detail": "h264"
+    },
+    {
+      "name": "audio-track",
+      "status": "PASS",
+      "detail": "aac 48000Hz 2ch"
+    },
+    {
+      "name": "full-decode",
+      "status": "PASS",
+      "detail": "no decoder errors"
+    },
+    {
+      "name": "loudness-integrated",
+      "status": "PASS",
+      "detail": "-14.00 LUFS (target -14±1)"
+    },
+    {
+      "name": "true-peak",
+      "status": "PASS",
+      "detail": "-10.00 dBTP (max -1)"
+    },
+    {
+      "name": "rights",
+      "status": "PASS",
+      "detail": "clear for publication review"
+    },
+    {
+      "name": "captions-present",
+      "status": "PASS",
+      "detail": "2 caption cues in timeline"
+    },
+    {
+      "name": "frame-extraction",
+      "status": "PASS",
+      "detail": "7 frames → /home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal"
+    },
+    {
+      "name": "listening-qc",
+      "status": "UNVERIFIED",
+      "detail": "agent cannot audition audio; owner review required"
+    },
+    {
+      "name": "editorial-semantic-qc",
+      "status": "UNVERIFIED",
+      "detail": "requires human/agent editorial review of meaning, fairness, attribution"
+    }
+  ],
+  "loudness": {
+    "integrated": -14,
+    "truePeak": -10,
+    "lra": 9.8
+  },
+  "extractedFrames": [
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00030.png",
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00120.png",
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00225.png",
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00330.png",
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00420.png",
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00480.png",
+    "/home/user/NaseejMedia/episodes/SMOKE-000/qc/frames/horizontal/frame_00495.png"
+  ],
+  "generatedAt": "2026-11-30T11:39:42.449Z"
+}

@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "mode": "verify-in-place",
+  "importedAt": "2026-11-30T11:37:26.979Z",
+  "kitDir": "assets/brand/masters (Drive working copy absent)",
+  "manifest": {
+    "display_name": "نسيج | NASEEJ",
+    "handle_proposed": "@NaseejMedia",
+    "handle_verified": false,
+    "slogan": "أصوات متعددة.. ومعنى واحد.",
+    "positioning": "فن صناعة المعنى",
+    "assets": [
+      {
+        "file": "banner_2560x1440.jpg",
+        "role": "primary channel banner candidate",
+        "dimensions": [
+          2560,
+          1440
+        ],
+        "note": "Derived from the anime studio banner; confirm platform crop in upload preview."
+      },
+      {
+        "file": "banner_cinematic_alternative.jpg",
+        "role": "alternate channel banner",
+        "dimensions": [
+          2560,
+          1440
+        ],
+        "note": "Do not replace primary without owner approval."
+      },
+      {
+        "file": "profile_800x800.png",
+        "role": "channel avatar candidate",
+        "dimensions": [
+          800,
+          800
+        ],
+        "note": "Extracted from the earlier illustrated branding set and resized; confirm circular crop."
+      },
+      {
+        "file": "character_reference.png",
+        "role": "character consistency reference only",
+        "dimensions": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "file": "watermark_150x150.png",
+        "role": "YouTube watermark",
+        "dimensions": [
+          150,
+          150
+        ],
+        "note": "RGB, dark background, not transparent."
+      },
+      {
+        "file": "emblem_master.png",
+        "role": "high-resolution emblem reference",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "note": "RGB, dark background."
+      }
+    ],
+    "palette_proposed": {
+      "charcoal": "#101719",
+      "teal": "#087C80",
+      "gold": "#D5A34B",
+      "ivory": "#F3E7D2"
+    },
+    "note": "Palette is a proposed starting point. Preserve supplied masters. Final brand choices and handle availability require owner confirmation."
+  },
+  "records": [
+    {
+      "file": "banner_2560x1440.jpg",
+      "md5": "aab2f531a87091a6152ad50379f337d3",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "expected": [
+        2560,
+        1440
+      ],
+      "role": "primary channel banner candidate"
+    },
+    {
+      "file": "banner_cinematic_alternative.jpg",
+      "md5": "83a82993973f3e5225bbf06006564fe3",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "expected": [
+        2560,
+        1440
+      ],
+      "role": "alternate channel banner"
+    },
+    {
+      "file": "profile_800x800.png",
+      "md5": "390f54e5648c766263dab14a3b494c09",
+      "dimensions": [
+        800,
+        800
+      ],
+      "expected": [
+        800,
+        800
+      ],
+      "role": "channel avatar candidate"
+    },
+    {
+      "file": "character_reference.png",
+      "md5": "37a6cebfac18d712dd2289e183df7b52",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "expected": [
+        1536,
+        1024
+      ],
+      "role": "character consistency reference only"
+    },
+    {
+      "file": "watermark_150x150.png",
+      "md5": "ae1f57559c39307ef561eda17dc3021c",
+      "dimensions": [
+        150,
+        150
+      ],
+      "expected": [
+        150,
+        150
+      ],
+      "role": "YouTube watermark"
+    },
+    {
+      "file": "emblem_master.png",
+      "md5": "a6dcd1d143bdb6de2672b32a2eca8670",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "expected": [
+        1254,
+        1254
+      ],
+      "role": "high-resolution emblem reference"
+    }
+  ],
+  "checks": [
+    {
+      "name": "banner_2560x1440.jpg",
+      "status": "PASS",
+      "detail": "2560x1440 (expected 2560x1440) — primary channel banner candidate"
+    },
+    {
+      "name": "md5:banner_2560x1440.jpg",
+      "status": "PASS",
+      "detail": "matches last verified import"
+    },
+    {
+      "name": "banner_cinematic_alternative.jpg",
+      "status": "PASS",
+      "detail": "2560x1440 (expected 2560x1440) — alternate channel banner"
+    },
+    {
+      "name": "md5:banner_cinematic_alternative.jpg",
+      "status": "PASS",
+      "detail": "matches last verified import"
+    },
+    {
+      "name": "profile_800x800.png",
+      "status": "PASS",
+      "detail": "800x800 (expected 800x800) — channel avatar candidate"
+    },
+    {
+      "name": "md5:profile_800x800.png",
+      "status": "PASS",
+      "detail": "matches last verified import"
+    },
+    {
+      "name": "character_reference.png",
+      "status": "PASS",
+      "detail": "1536x1024 (expected 1536x1024) — character consistency reference only"
+    },
+    {
+      "name": "md5:character_reference.png",
+      "status": "PASS",
+      "detail": "matches last verified import"
+    },
+    {
+      "name": "watermark_150x150.png",
+      "status": "PASS",
+      "detail": "150x150 (expected 150x150) — YouTube watermark"
+    },
+    {
+      "name": "md5:watermark_150x150.png",
+      "status": "PASS",
+      "detail": "matches last verified import"
+    },
+    {
+      "name": "emblem_master.png",
+      "status": "PASS",
+      "detail": "1254x1254 (expected 1254x1254) — high-resolution emblem reference"
+    },
+    {
+      "name": "md5:emblem_master.png",
+      "status": "PASS",
+      "detail": "matches last verified import"
+    },
+    {
+      "name": "MASTER_AGENT_PROMPT.md",
+      "status": "PASS",
+      "detail": "matches verified original MD5"
+    },
+    {
+      "name": "derived:emblem_bug_120.png",
+      "status": "PASS",
+      "detail": "120x120 lanczos downscale for IdentityMark"
+    }
+  ]
+}

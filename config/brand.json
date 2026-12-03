@@ -1,0 +1,84 @@
+{
+  "brand": {
+    "nameAr": "نسيج",
+    "nameEn": "NASEEJ",
+    "displayName": "نسيج | NASEEJ",
+    "handle": "@NaseejMedia",
+    "handleStatus": "proposed — availability not verified",
+    "sloganAr": "أصوات متعددة.. ومعنى واحد.",
+    "positioningAr": "فن صناعة المعنى",
+    "taglineEn": "The Art of Meaning"
+  },
+  "colors": {
+    "_note": "Proposed starting tokens from the master directive §2 — NOT exact sampled brand colors. Replace with sampled values from brand/manifest.json once the kit is imported.",
+    "charcoal": "#101719",
+    "teal": "#087C80",
+    "gold": "#D5A34B",
+    "ivory": "#F3E7D2",
+    "charcoalSoft": "#1A2427",
+    "tealDeep": "#055A5D",
+    "goldSoft": "#E4C078",
+    "inkOnIvory": "#14201F"
+  },
+  "typography": {
+    "_note": "All fonts SIL Open Font License 1.1, bundled via @fontsource (verified license files in node_modules/@fontsource/*/LICENSE). Configurable per episode.",
+    "display": {
+      "family": "Cairo",
+      "weights": [
+        600,
+        700,
+        800
+      ],
+      "usage": "Headlines, kinetic typography, speaker names"
+    },
+    "body": {
+      "family": "IBM Plex Sans Arabic",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "usage": "Captions, lower thirds, context cards"
+    },
+    "editorial": {
+      "family": "Amiri",
+      "weights": [
+        400,
+        700
+      ],
+      "usage": "Pull quotes, editorial narration cards"
+    },
+    "kufi": {
+      "family": "Noto Kufi Arabic",
+      "weights": [
+        500,
+        700
+      ],
+      "usage": "Identity mark, slogan, geometric accents"
+    }
+  },
+  "layout": {
+    "safeAreaPercent": 5,
+    "captionMaxLines": 2,
+    "captionBottomPercent": 8,
+    "lowerThirdDurationFrames": 120,
+    "identityMarkOpacity": 0.5
+  },
+  "motion": {
+    "_note": "Every movement must be motivated (master directive §9). Defaults are restrained.",
+    "kenBurnsScaleRange": [
+      1,
+      1.06
+    ],
+    "transitionDefaultFrames": 12,
+    "springDamping": 18,
+    "springStiffness": 120
+  },
+  "assets": {
+    "_note": "Populated by scripts/import-brand.ts from the supplied NASEEJ_Agent_Kit. Masters are immutable; derived exports are regenerated only when needed.",
+    "manifestPath": "assets/brand/manifest.json",
+    "mastersDir": "assets/brand/masters",
+    "derivedDir": "assets/brand/derived",
+    "status": "IMPORTED"
+  }
+}

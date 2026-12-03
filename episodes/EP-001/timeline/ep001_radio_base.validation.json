@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "schema",
+      "status": "PASS",
+      "detail": "8 clips, 8 assets, 10738 frames @ 30fps"
+    },
+    {
+      "name": "asset-existence",
+      "status": "PASS",
+      "detail": "all asset files present"
+    },
+    {
+      "name": "rights",
+      "status": "PASS",
+      "detail": "no pending/rejected assets"
+    }
+  ]
+}

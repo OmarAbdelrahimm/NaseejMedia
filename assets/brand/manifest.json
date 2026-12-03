@@ -1,0 +1,17 @@
+{
+  "display_name": "نسيج | NASEEJ",
+  "handle_proposed": "@NaseejMedia",
+  "handle_verified": false,
+  "slogan": "أصوات متعددة.. ومعنى واحد.",
+  "positioning": "فن صناعة المعنى",
+  "assets": [
+    {"file":"banner_2560x1440.jpg","role":"primary channel banner candidate","dimensions":[2560,1440],"note":"Derived from the anime studio banner; confirm platform crop in upload preview."},
+    {"file":"banner_cinematic_alternative.jpg","role":"alternate channel banner","dimensions":[2560,1440],"note":"Do not replace primary without owner approval."},
+    {"file":"profile_800x800.png","role":"channel avatar candidate","dimensions":[800,800],"note":"Extracted from the earlier illustrated branding set and resized; confirm circular crop."},
+    {"file":"character_reference.png","role":"character consistency reference only","dimensions":[1536,1024]},
+    {"file":"watermark_150x150.png","role":"YouTube watermark","dimensions":[150,150],"note":"RGB, dark background, not transparent."},
+    {"file":"emblem_master.png","role":"high-resolution emblem reference","dimensions":[1254,1254],"note":"RGB, dark background."}
+  ],
+  "palette_proposed": {"charcoal":"#101719","teal":"#087C80","gold":"#D5A34B","ivory":"#F3E7D2"},
+  "note":"Palette is a proposed starting point. Preserve supplied masters. Final brand choices and handle availability require owner confirmation."
+}

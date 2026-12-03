@@ -1,0 +1,12 @@
+{
+ "compositionId": "NaseejProof",
+ "output": "episodes/EP-001/video/proof_picture.mp4",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "durationInFrames": 852,
+ "crf": 17,
+ "silent": true,
+ "elapsedSec": 66.6,
+ "renderedAt": "2026-12-03T17:37:18.546Z"
+}

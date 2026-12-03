@@ -1,0 +1,248 @@
+{
+  "episode": {
+    "id": "EP-001",
+    "titleAr": "ثمن اليقين",
+    "titleEn": "The Price of Certainty",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 10738,
+    "form": "debate",
+    "thesisAr": "اليقين المطلق هشاشة لا قوة؛ النضج يقين مؤقت مبني على دليل وباب مفتوح للمراجعة",
+    "reviewOnly": true
+  },
+  "assets": [
+    {
+      "id": "N1a",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N1a_v5.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 1730,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "N1b",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N1b_v5.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 1864,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "N2",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N2_v5.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 1830,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "N3",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N3_v5.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 1877,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "N4a",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N4a_v5.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 1079,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "N4b",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N4b_v5.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 1277,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "N5",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/N5_v5_cta.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 271,
+      "rights": "owned",
+      "provenance": "NASEEJ original narration v5 — voice-00 (owner-locked), text by owner"
+    },
+    {
+      "id": "M01",
+      "kind": "audio",
+      "src": "episodes/EP-001/audio/stems/M01_Certainty_Score.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 10738,
+      "rights": "owned",
+      "provenance": "Original procedural score — scripts/compose_score_ep001.py (seed 7)"
+    }
+  ],
+  "speakers": [
+    {
+      "id": "narrator",
+      "nameAr": "راوي نسيج",
+      "role": "original narration (voice-00)"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "vo1",
+      "kind": "audio",
+      "role": "vo"
+    },
+    {
+      "id": "m1",
+      "kind": "audio",
+      "role": "music"
+    }
+  ],
+  "clips": [
+    {
+      "id": "vo-N1a",
+      "trackId": "vo1",
+      "assetId": "N1a",
+      "kind": "vo",
+      "timelineInFrames": 120,
+      "durationInFrames": 1730,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "vo-N1b",
+      "trackId": "vo1",
+      "assetId": "N1b",
+      "kind": "vo",
+      "timelineInFrames": 1880,
+      "durationInFrames": 1864,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "vo-N2",
+      "trackId": "vo1",
+      "assetId": "N2",
+      "kind": "vo",
+      "timelineInFrames": 3864,
+      "durationInFrames": 1830,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "vo-N3",
+      "trackId": "vo1",
+      "assetId": "N3",
+      "kind": "vo",
+      "timelineInFrames": 5814,
+      "durationInFrames": 1877,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "vo-N4a",
+      "trackId": "vo1",
+      "assetId": "N4a",
+      "kind": "vo",
+      "timelineInFrames": 7811,
+      "durationInFrames": 1079,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "vo-N4b",
+      "trackId": "vo1",
+      "assetId": "N4b",
+      "kind": "vo",
+      "timelineInFrames": 8920,
+      "durationInFrames": 1277,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "vo-N5",
+      "trackId": "vo1",
+      "assetId": "N5",
+      "kind": "vo",
+      "timelineInFrames": 10347,
+      "durationInFrames": 271,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 6
+      }
+    },
+    {
+      "id": "mus-M01",
+      "trackId": "m1",
+      "assetId": "M01",
+      "kind": "music",
+      "timelineInFrames": 0,
+      "durationInFrames": 10738,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": -18,
+        "fadeInFrames": 60,
+        "fadeOutFrames": 150
+      }
+    }
+  ],
+  "musicCues": [
+    {
+      "id": "mc1",
+      "assetId": "M01",
+      "startFrame": 0,
+      "endFrame": 3864,
+      "intentAr": "فضول وحكي دافئ — باد حجاز على ري صغير ونقرات متفرقة",
+      "gainDb": -18
+    },
+    {
+      "id": "mc2",
+      "assetId": "M01",
+      "startFrame": 3864,
+      "endFrame": 7811,
+      "intentAr": "توتر القفل — درون منخفض ونبض 72 وتنافر متصاعد ثم انحصار",
+      "gainDb": -18
+    },
+    {
+      "id": "mc3",
+      "assetId": "M01",
+      "startFrame": 7811,
+      "endFrame": 10738,
+      "intentAr": "طمأنينة وحل دافئ — فا كبير ثم بي مول ثم ري الكبير الختامي وخفوت",
+      "gainDb": -18
+    }
+  ],
+  "semanticLinks": []
+}

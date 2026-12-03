@@ -1,0 +1,43 @@
+# Dependencies / build
+node_modules/
+dist/
+out/
+.cache/
+*.tsbuildinfo
+
+# Vendored full FFmpeg binary (large; reproducible via imageio-ffmpeg)
+vendor/
+
+# Raw downloads / staging from Google Drive (large binaries)
+google_drive/
+
+# Raw / private episode media — never commit (master directive §3, §11)
+episodes/*/inbox/
+episodes/*/renders/
+episodes/*/audio/*.wav
+episodes/*/audio/*.mp3
+episodes/*/audio/*.m4a
+episodes/*/audio/stems/
+episodes/*/visual/raw/
+episodes/*/qc/frames/
+episodes/*/video/*.mp4
+episodes/*/video/stills/
+assets/brand/inbox/
+assets/brand/sources/
+
+# Render-time public symlinks to raw media
+public/episodes
+public/assets
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key

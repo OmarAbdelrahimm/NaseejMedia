@@ -1,0 +1,28 @@
+{
+ "output": "episodes/EP-001/video/NASEEJ_EP001_StyleProof_v1.mp4",
+ "durationSec": 28.4,
+ "fps": 30,
+ "mixLoudness": {
+  "input_i": "-20.37",
+  "input_tp": "-7.34",
+  "input_lra": "19.10"
+ },
+ "finalLoudness": {
+  "input_i": "-13.85",
+  "input_tp": "-0.95",
+  "input_lra": "8.50"
+ },
+ "videoFilters": [
+  "eq",
+  "colorbalance",
+  "noise(allf=t+u, alls=6)",
+  "vignette(PI/5.2)"
+ ],
+ "audioChain": [
+  "score -17dB",
+  "sidechaincompress 4:1",
+  "VO comp 2.5:1",
+  "loudnorm -14/-1"
+ ],
+ "sizeBytes": 9502142
+}

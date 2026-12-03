@@ -1,0 +1,274 @@
+{
+  "episode": {
+    "id": "SMOKE-000",
+    "titleAr": "معاينة تقنية — نسيج",
+    "titleEn": "NASEEJ technical smoke test",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 510,
+    "form": "hybrid",
+    "thesisAr": "اختبار تقني للبنية التحتية فقط — ليس حلقة حقيقية ولا اقتباسات معتمدة",
+    "reviewOnly": true,
+    "masterAudioAssetId": "master"
+  },
+  "assets": [
+    {
+      "id": "S01",
+      "kind": "video",
+      "src": "episodes/SMOKE-000/inbox/S01_Placeholder_A.mp4",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 150,
+      "rights": "placeholder",
+      "placeholder": true,
+      "provenance": "synthetic testsrc2 + 440Hz tone"
+    },
+    {
+      "id": "S02",
+      "kind": "video",
+      "src": "episodes/SMOKE-000/inbox/S02_Placeholder_B.mp4",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 150,
+      "rights": "placeholder",
+      "placeholder": true,
+      "provenance": "synthetic smptebars + 660Hz tone"
+    },
+    {
+      "id": "B01",
+      "kind": "video",
+      "src": "episodes/SMOKE-000/inbox/B01_Placeholder_Broll.mp4",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 180,
+      "rights": "placeholder",
+      "placeholder": true,
+      "provenance": "synthetic gradients, silent"
+    },
+    {
+      "id": "M01",
+      "kind": "audio",
+      "src": "episodes/SMOKE-000/inbox/M01_Placeholder_Score.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 420,
+      "rights": "placeholder",
+      "placeholder": true,
+      "provenance": "synthetic ambient chord pad"
+    },
+    {
+      "id": "SFX01",
+      "kind": "audio",
+      "src": "episodes/SMOKE-000/inbox/SFX01_Placeholder.wav",
+      "sourceInFrames": 0,
+      "sourceOutFrames": 18,
+      "rights": "placeholder",
+      "placeholder": true,
+      "provenance": "synthetic 880Hz blip"
+    },
+    {
+      "id": "emblem",
+      "kind": "image",
+      "src": "assets/brand/masters/emblem_master.png",
+      "rights": "owned",
+      "provenance": "NASEEJ brand kit"
+    },
+    {
+      "id": "master",
+      "kind": "audio",
+      "src": "episodes/SMOKE-000/audio/radio_edit.wav",
+      "rights": "placeholder",
+      "placeholder": true,
+      "provenance": "rendered radio edit master"
+    }
+  ],
+  "speakers": [
+    {
+      "id": "sp1",
+      "nameAr": "متحدث تجريبي أول",
+      "role": "placeholder"
+    },
+    {
+      "id": "sp2",
+      "nameAr": "متحدث تجريبي ثانٍ",
+      "role": "placeholder"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "v1",
+      "kind": "video",
+      "role": "dialogue"
+    },
+    {
+      "id": "m1",
+      "kind": "audio",
+      "role": "music"
+    },
+    {
+      "id": "s1",
+      "kind": "audio",
+      "role": "sfx"
+    }
+  ],
+  "clips": [
+    {
+      "id": "card-1",
+      "trackId": "v1",
+      "assetId": "emblem",
+      "kind": "card",
+      "timelineInFrames": 0,
+      "durationInFrames": 60,
+      "sourceInFrames": 0,
+      "textAr": "دي معاينة تقنية أصلية من نسيج لاختبار النظام. مش حلقة حقيقية، ومفيش اقتباسات من متحدثين حقيقيين.",
+      "editorial": true
+    },
+    {
+      "id": "S01",
+      "trackId": "v1",
+      "assetId": "S01",
+      "kind": "a-roll",
+      "speakerId": "sp1",
+      "timelineInFrames": 60,
+      "durationInFrames": 120,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 3
+      },
+      "lowerThird": {
+        "nameAr": "متحدث تجريبي أول",
+        "contextAr": "مصدر تجريبي مُصنّع — ليس اقتباسًا حقيقيًا",
+        "showForFrames": 90
+      },
+      "captions": [
+        {
+          "startFrame": 60,
+          "endFrame": 180,
+          "textAr": "دي جملة تجريبية أصلية لاختبار التشكيل العربي والاتجاه من اليمين لليسار.",
+          "speakerId": "sp1"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "trackId": "v1",
+      "assetId": "B01",
+      "kind": "b-roll",
+      "timelineInFrames": 180,
+      "durationInFrames": 90,
+      "sourceInFrames": 0,
+      "transitionIn": {
+        "type": "dissolve",
+        "durationFrames": 12,
+        "reason": "انتقال مُبرَّر من المتحدث إلى لقطة توضيحية مع استمرار الموسيقى"
+      },
+      "motion": {
+        "type": "ken-burns",
+        "fromScale": 1,
+        "toScale": 1.06,
+        "reason": "حركة هادئة لإضافة عمق بصري دون تشتيت"
+      }
+    },
+    {
+      "id": "S02",
+      "trackId": "v1",
+      "assetId": "S02",
+      "kind": "a-roll",
+      "speakerId": "sp2",
+      "timelineInFrames": 270,
+      "durationInFrames": 120,
+      "sourceInFrames": 0,
+      "transitionIn": {
+        "type": "cut",
+        "durationFrames": 0,
+        "reason": "قطع مباشر لأن المتحدث الثاني يضيف زاوية جديدة بدلًا من التكرار"
+      },
+      "audio": {
+        "gainDb": 0,
+        "fadeInFrames": 3,
+        "fadeOutFrames": 3
+      },
+      "lowerThird": {
+        "nameAr": "متحدث تجريبي ثانٍ",
+        "contextAr": "مصدر تجريبي مُصنّع — ليس اقتباسًا حقيقيًا",
+        "showForFrames": 90
+      },
+      "captions": [
+        {
+          "startFrame": 270,
+          "endFrame": 390,
+          "textAr": "وهنا جملة تانية بتختبر الخطوط والألوان والمسافات الآمنة في الإطار.",
+          "speakerId": "sp2"
+        }
+      ]
+    },
+    {
+      "id": "typo-1",
+      "trackId": "v1",
+      "assetId": "emblem",
+      "kind": "typography",
+      "timelineInFrames": 390,
+      "durationInFrames": 60,
+      "sourceInFrames": 0,
+      "textAr": "المعنى",
+      "editorial": true
+    },
+    {
+      "id": "outro-1",
+      "trackId": "v1",
+      "assetId": "emblem",
+      "kind": "outro",
+      "timelineInFrames": 450,
+      "durationInFrames": 60,
+      "sourceInFrames": 0
+    },
+    {
+      "id": "music-1",
+      "trackId": "m1",
+      "assetId": "M01",
+      "kind": "music",
+      "timelineInFrames": 60,
+      "durationInFrames": 390,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": -18,
+        "fadeInFrames": 30,
+        "fadeOutFrames": 30,
+        "duckUnderTrackId": "v1",
+        "duckAmountDb": -6
+      }
+    },
+    {
+      "id": "sfx-1",
+      "trackId": "s1",
+      "assetId": "SFX01",
+      "kind": "sfx",
+      "timelineInFrames": 174,
+      "durationInFrames": 18,
+      "sourceInFrames": 0,
+      "audio": {
+        "gainDb": -6
+      }
+    }
+  ],
+  "semanticLinks": [
+    {
+      "fromClipId": "S01",
+      "toClipId": "S02",
+      "relationship": "explains",
+      "outgoingPhraseAr": "جملة تجريبية أولى",
+      "incomingPhraseAr": "جملة تجريبية ثانية",
+      "rationaleAr": "رابط دلالي تجريبي لاختبار بنية التسلسل الدلالي",
+      "riskAr": "لا يوجد خطر تضليل — كل المادة أصلية مُصنّعة"
+    }
+  ],
+  "musicCues": [
+    {
+      "id": "mc1",
+      "assetId": "M01",
+      "startFrame": 60,
+      "endFrame": 450,
+      "intentAr": "خلفية موسيقية تجريبية هادئة تتصاعد ثم تنحسر",
+      "gainDb": -18
+    }
+  ]
+}

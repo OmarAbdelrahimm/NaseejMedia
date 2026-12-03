@@ -1,0 +1,22 @@
+{
+  "targets": {
+    "integrated": -14,
+    "truePeak": -1,
+    "lra": 11
+  },
+  "premasterMeasured": {
+    "input_i": -18.11,
+    "input_tp": -14.85,
+    "input_lra": 11.1,
+    "input_thresh": -29.34,
+    "target_offset": -1.69
+  },
+  "finalMeasured": {
+    "integrated": -14,
+    "truePeak": -10,
+    "lra": 9.8
+  },
+  "integratedPass": true,
+  "truePeakPass": true,
+  "listeningQc": "UNVERIFIED — agent cannot audition audio; owner review required"
+}
