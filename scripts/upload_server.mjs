@@ -90,10 +90,10 @@ async function uniquePath(dir, name) {
   return candidate;
 }
 
-function json(res, code, obj) {
+function json(res, code, obj, headOnly = false) {
   const body = JSON.stringify(obj);
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
-  res.end(body);
+  res.end(headOnly ? undefined : body);
 }
 
 async function readBody(req, limitBytes) {
@@ -119,7 +119,7 @@ async function readJson(req, limit = 64 * 1024) {
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8' };
 
-function servePage(res, file) {
+function servePage(res, file, headOnly = false) {
   fs.readFile(file, (err, buf) => {
     if (err) {
       res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('not found');
@@ -129,23 +129,26 @@ function servePage(res, file) {
       'content-type': MIME[path.extname(file)] || 'application/octet-stream',
       'cache-control': 'no-store',
       'x-frame-options': 'ALLOWALL',
-      'content-security-policy': "frame-ancestors *",
+      'content-security-policy': 'frame-ancestors *',
     });
-    res.end(buf);
+    res.end(headOnly ? undefined : buf);
   });
 }
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
+  const headOnly = req.method === 'HEAD';
+  const isGet = req.method === 'GET' || headOnly;
 
   try {
     // صفحة + صحة (بلا رمز)
-    if (req.method === 'GET' && (p === '/' || p === '/index.html')) return servePage(res, path.join(PAGE_DIR, 'index.html'));
-    if (req.method === 'GET' && p === '/app.js') return servePage(res, path.join(PAGE_DIR, 'app.js'));
-    if (req.method === 'GET' && p === '/api/health') {
-      const freeGB = Math.round((fs.statfsSync ? fs.statfsSync(ROOT).bavail * fs.statfsSync(ROOT).bsize : 0) / 1e9);
-      return json(res, 200, { ok: true, maxFileMB: MAX_MB, chunkMB: CHUNK_MB, chunkBytes: CHUNK, freeGB, sessions: sessions.size });
+    if (isGet && (p === '/' || p === '/index.html')) return servePage(res, path.join(PAGE_DIR, 'index.html'), headOnly);
+    if (isGet && p === '/app.js') return servePage(res, path.join(PAGE_DIR, 'app.js'), headOnly);
+    if (isGet && p === '/api/health') {
+      let freeGB = -1;
+      try { const st = fs.statfsSync(ROOT); freeGB = Math.round((st.bavail * st.bsize) / 1e9); } catch { /* ignore */ }
+      return json(res, 200, { ok: true, maxFileMB: MAX_MB, chunkMB: CHUNK_MB, chunkBytes: CHUNK, freeGB, sessions: sessions.size }, headOnly);
     }
 
     if (!p.startsWith('/api/')) return json(res, 404, { error: 'not_found' });
@@ -191,7 +194,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // حالة جلسة
-    if (req.method === 'GET' && p.startsWith('/api/session/')) {
+    if (isGet && p.startsWith('/api/session/')) {
       const id = p.split('/')[3];
       const s = sessions.get(id);
       if (!s) return json(res, 404, { error: 'not_found' });
