@@ -434,7 +434,23 @@ A2_Dupami_CT3.mp4=https://www.googleapis.com/upload/drive/v3/files?uploadType=re
         }
       };
 
+      async function prefillFromServer() {
+        if (sessionsEl.value.trim()) return;
+        try {
+          const res = await fetch('./sessions.local.txt', { cache: 'no-store' });
+          if (!res.ok) return;
+          const text = await res.text();
+          if (!text.trim()) return;
+          sessionsEl.value = text.trim();
+          $('btnSaveSessions').click();
+          $('sessionsState').textContent = 'جلسات جاهزة من الخادم — ' + sessions.size + ' ملف';
+        } catch {
+          /* لا ملف جلسات محلي: المستخدم يلصق يدويًا */
+        }
+      }
+
       loadSessions();
+      prefillFromServer();
       render();
     </script>
   </body>
