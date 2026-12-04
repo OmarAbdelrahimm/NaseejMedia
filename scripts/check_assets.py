@@ -23,12 +23,16 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_MB = 90
 
 
-def md5(path: Path) -> str:
-    h = hashlib.md5()
+def digest(path: Path, algo: str = "md5") -> str:
+    h = hashlib.new(algo)
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def md5(path: Path) -> str:
+    return digest(path, "md5")
 
 
 def probe(path: Path) -> dict | None:
@@ -93,6 +97,8 @@ def main() -> int:
             r["drive_file_id"] = r["drive_file_id"] or ""
             r["size_bytes"] = str(size)
             r["md5"] = md5(path)
+            if "sha256" in r:
+                r["sha256"] = digest(path, "sha256")
             if mb <= MAX_MB:
                 r["status"] = "verified" if r["status"] in ("wanted", "uploaded") else r["status"]
             if info and info["duration"]:

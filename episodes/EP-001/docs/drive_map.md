@@ -91,3 +91,9 @@ Link: https://drive.google.com/file/d/1rQIErtobACicgHmiLaXWqDHwb-jkmmwz/view —
 | EP-001_H3_crowd.png | `1nTlknEPxGPhYakU3h-6eRhuKzmD1bD8J` | Review |
 
 المجلدات: Assets `1Yx6xdJxILxibi4sf8VfMtYvNNq23isU2` · P1 `1T-yto4hQ4gmXepigLmDVNclMC8DReqXB` · P2 `1Xi8spBjWFKn9OeemdZxtVW6QIcQb_aSa` · P3 `1AXPqZvgKfWLjFusXjsXCLg2AuUwZqapv` · Docs `1eoI6FDsEuK40DVCDobbNTWWMjwGtxGXG`.
+
+## أداة الرفع المجزّأ (2026-11-30)
+- الواجهة: `tools/drive_uploader/index.html` · التشغيل: `node scripts/serve_uploader.mjs 4173`
+- المنطق: `tools/drive_uploader/uploader.core.mjs` (بروتوكول Drive resumable: 256 KiB حد أدنى، استئناف بـ `query`، بصمة SHA-256)
+- اختبار: `node scripts/test/uploader.test.mjs` → **18/18 ناجح** (رفع كامل، انقطاع+استئناف، استئناف بعيد التحميل، جلسة منتهية)
+- الدليل: `docs/production/browser_chunked_upload.md`

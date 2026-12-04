@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نسيج — أداة الرفع المجزّأ إلى Drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #101719;
+        --ink-2: #1a2427;
+        --ivory: #f3e7d2;
+        --gold: #d5a34b;
+        --teal: #087c80;
+        --red: #d9534f;
+        --ok: #2f9e6f;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(120% 90% at 80% 0%, #16222400 0%, var(--ink) 60%), var(--ink);
+        color: var(--ivory);
+        font-family: 'Cairo', system-ui, sans-serif;
+        min-height: 100vh;
+        padding: 28px 20px 64px;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; }
+      header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      h1 { font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -0.2px; }
+      .gold { color: var(--gold); }
+      .sub { opacity: 0.62; font-size: 14px; line-height: 1.9; margin: 6px 0 26px; }
+      .card {
+        background: linear-gradient(180deg, rgba(26, 36, 39, 0.96), rgba(16, 23, 25, 0.96));
+        border: 1px solid rgba(243, 231, 210, 0.1);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        margin-bottom: 16px;
+      }
+      .card h2 { font-size: 15px; margin: 0 0 12px; font-weight: 700; opacity: 0.9; }
+      .step { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 800; align-items: center; justify-content: center; margin-left: 8px; }
+      textarea {
+        width: 100%;
+        min-height: 96px;
+        background: #0b1113;
+        color: var(--ivory);
+        border: 1px solid rgba(243, 231, 210, 0.16);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 12.5px;
+        line-height: 1.85;
+        resize: vertical;
+        direction: ltr;
+        text-align: left;
+      }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .muted { opacity: 0.55; font-size: 12.5px; line-height: 1.8; }
+      .drop {
+        border: 1.5px dashed rgba(213, 163, 75, 0.45);
+        border-radius: var(--radius);
+        padding: 30px 18px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.16s ease;
+        background: rgba(213, 163, 75, 0.04);
+      }
+      .drop.hot { border-color: var(--gold); background: rgba(213, 163, 75, 0.11); transform: translateY(-1px); }
+      .drop strong { display: block; font-size: 16px; margin-bottom: 6px; }
+      button {
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        border-radius: 10px;
+        border: 1px solid rgba(243, 231, 210, 0.18);
+        background: #16201f;
+        color: var(--ivory);
+        padding: 9px 16px;
+        cursor: pointer;
+        transition: 0.14s ease;
+      }
+      button:hover:not(:disabled) { border-color: var(--gold); }
+      button:disabled { opacity: 0.35; cursor: not-allowed; }
+      button.primary { background: var(--gold); color: #171207; border-color: transparent; }
+      button.ghost { background: transparent; }
+      button.small { font-size: 12px; padding: 6px 10px; }
+      .queue { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .item { border: 1px solid rgba(243, 231, 210, 0.1); border-radius: 12px; padding: 12px 14px; background: #0d1416; }
+      .item .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+      .name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; direction: ltr; text-align: left; word-break: break-all; }
+      .size { font-size: 12px; opacity: 0.6; }
+      .bar { height: 7px; border-radius: 99px; background: rgba(243, 231, 210, 0.1); overflow: hidden; margin: 10px 0 8px; }
+      .bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 0.2s linear; }
+      .meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; opacity: 0.72; align-items: center; }
+      .pill { border-radius: 99px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; }
+      .pill.wait { background: rgba(243, 231, 210, 0.12); }
+      .pill.run { background: rgba(8, 124, 128, 0.28); color: #9fe4e6; }
+      .pill.done { background: rgba(47, 158, 111, 0.24); color: #8fe0bb; }
+      .pill.err { background: rgba(217, 83, 79, 0.24); color: #ffb3b1; }
+      .pill.pause { background: rgba(213, 163, 75, 0.22); color: #f0cd93; }
+      .link { color: var(--teal); text-decoration: none; border-bottom: 1px dotted; }
+      .hash { font-family: 'IBM Plex Mono', monospace; font-size: 11px; opacity: 0.6; direction: ltr; }
+      .warn { color: #f0b7b5; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+      label.chk { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; opacity: 0.85; }
+      select { background: #0b1113; color: var(--ivory); border: 1px solid rgba(243, 231, 210, 0.16); border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 13px; }
+      .note { font-size: 12.5px; line-height: 1.95; opacity: 0.68; }
+      .note b { color: var(--ivory); opacity: 0.95; }
+      code { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; background: rgba(243, 231, 210, 0.08); padding: 1px 6px; border-radius: 5px; direction: ltr; display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>نسيج <span class="gold">/</span> أداة الرفع المجزّأ</h1>
+        <span class="muted">Drive resumable · 256 KiB وحدة</span>
+      </header>
+      <p class="sub">
+        ترفع الملفات مباشرة إلى مجلد <code>Assets/P1</code> على درايف — على أجزاء، مع استئناف بعد أي انقطاع، وبصمة SHA-256 لكل ملف.
+        لا تحتاج تسجيل دخول هنا: كل «جلسة رفع» أحصل عليها لك من حسابك وصلاحيتها ٧ أيام.
+      </p>
+
+      <div class="card">
+        <h2><span class="step">1</span> لصق جلسات الرفع (رابط أو أكثر)</h2>
+        <textarea id="sessions" spellcheck="false" placeholder="A1_Dupami_CT1.mp4=https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&upload_id=...
+A2_Dupami_CT3.mp4=https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&upload_id=..."></textarea>
+        <div class="row" style="margin-top: 10px">
+          <button class="ghost small" id="btnSaveSessions">حفظ الجلسات</button>
+          <span class="muted" id="sessionsState">لا جلسات محفوظة</span>
+        </div>
+        <p class="note" style="margin: 10px 0 0">
+          سطر لكل ملف بالشكل <code>الاسم=الرابط</code> — الاسم يربط الجلسة بالملف تلقائيًا. رابط واحد فقط؟ اتركه في سطر لوحده وسيُربط بالملف الأول.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span> اختيار الملفات</h2>
+        <div class="drop" id="drop">
+          <strong>اسحب الملفات هنا أو اضغط للاختيار</strong>
+          <span class="muted">mp4 · mov · m4a · mp3 · wav · pdf — والحدّ الموصى به 90 MB للملف</span>
+          <input type="file" id="picker" multiple hidden />
+        </div>
+        <div class="row" style="margin-top: 14px">
+          <label class="chk">حجم الجزء
+            <select id="chunk">
+              <option value="1048576">1 MiB</option>
+              <option value="8388608" selected>8 MiB</option>
+              <option value="16777216">16 MiB</option>
+              <option value="33554432">32 MiB</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" id="hash" checked /> احسب SHA-256 (ملفات ≤ 150 MB)</label>
+          <button class="primary" id="btnStart" disabled>ابدأ الرفع</button>
+          <button id="btnPause" disabled class="ghost">إيقاف مؤقت</button>
+          <button id="btnClear" class="ghost small">تفريغ القائمة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">3</span> القائمة</h2>
+        <div class="queue" id="queue"><p class="muted">لا ملفات بعد.</p></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>تقرير الرفع — انسخه وأرسله</h2>
+          <textarea id="report" spellcheck="false" placeholder="يُملأ تلقائيًا بعد كل ملف مكتمل…" style="min-height: 150px"></textarea>
+          <div class="row" style="margin-top: 10px">
+            <button class="small" id="btnCopy">نسخ التقرير</button>
+            <span class="muted" id="copyState"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>قوانين لا تُخترق</h2>
+          <p class="note">
+            <b>الاسم:</b> <code>A1_Dupami_CT1.mp4</code> — الحرف أولًا.<br />
+            <b>الحجم:</b> ≤ 90 MB للملف الواحد (حدّ الاستلام عندنا 100 MB).<br />
+            <b>الاستئناف:</b> أغلق الصفحة وارجع: أعد اختيار نفس الملف، والرفع يكمل من آخر جزء مؤكد.<br />
+            <b>عند الفشل المتكرر:</b> الجلسة قد تكون انتهت — اطلب جلسة جديدة وأعد المحاولة.<br />
+            <b>بديل دائم:</b> يمكنك الرفع من واجهة Drive نفسها (هي أيضًا مجزّأة) إلى <code>Assets/P1</code> — النتيجة نفسها.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { uploadBlob, querySessionOffset, sha256Hex, formatBytes, formatDuration, validateName, MAX_FILE_MB, csvLine } from './uploader.core.mjs';
+
+      const $ = (id) => document.getElementById(id);
+      const sessionsEl = $('sessions');
+      const queueEl = $('queue');
+      const reportEl = $('report');
+      const LS_SESSIONS = 'naseej.sessions.v1';
+      const LS_OFFSETS = 'naseej.offsets.v1';
+
+      /** @type {Map<string,string>} name -> session url */
+      let sessions = new Map();
+      /** @type {Map<string,number>} name -> last confirmed offset */
+      let offsets = new Map(JSON.parse(localStorage.getItem(LS_OFFSETS) || '{}'));
+      /** @type {Array<any>} */
+      let items = [];
+      let running = false;
+      let abort = null;
+
+      function parseSessions(text) {
+        const map = new Map();
+        const bare = [];
+        text.split('\n').map((l) => l.trim()).filter(Boolean).forEach((line) => {
+          const eq = line.indexOf('=');
+          if (eq > 0 && line.slice(0, eq).includes('_')) map.set(line.slice(0, eq).trim(), line.slice(eq + 1).trim());
+          else bare.push(line);
+        });
+        return { map, bare };
+      }
+
+      function loadSessions() {
+        const saved = localStorage.getItem(LS_SESSIONS);
+        if (saved) {
+          sessionsEl.value = saved;
+          sessions = parseSessions(saved).map;
+          $('sessionsState').textContent = `${sessions.size} جلسة محفوظة`;
+        }
+      }
+
+      $('btnSaveSessions').onclick = () => {
+        localStorage.setItem(LS_SESSIONS, sessionsEl.value);
+        const { map, bare } = parseSessions(sessionsEl.value);
+        sessions = map;
+        if (bare.length) sessions.set(`__bare${bare[0].slice(-8)}`, bare[0]);
+        $('sessionsState').textContent = `${map.size + bare.length} جلسة محفوظة — ${new Date().toLocaleTimeString('ar-EG')}`;
+        render();
+      };
+      sessionsEl.addEventListener('change', () => $('btnSaveSessions').click());
+
+      function sessionFor(item, index) {
+        if (sessions.has(item.file.name)) return sessions.get(item.file.name);
+        const bare = [...sessions.entries()].filter(([k]) => k.startsWith('__bare'));
+        return bare.length ? bare[Math.min(index, bare.length - 1)][1] : null;
+      }
+
+      const drop = $('drop');
+      const picker = $('picker');
+      drop.onclick = () => picker.click();
+      drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('hot'); };
+      drop.ondragleave = () => drop.classList.remove('hot');
+      drop.ondrop = (e) => {
+        e.preventDefault();
+        drop.classList.remove('hot');
+        addFiles(e.dataTransfer.files);
+      };
+      picker.onchange = () => addFiles(picker.files);
+
+      function addFiles(list) {
+        [...list].forEach((file) => {
+          if (items.some((i) => i.file.name === file.name && i.file.size === file.size && i.status !== 'err')) return;
+          const v = validateName(file.name);
+          items.push({
+            file,
+            status: 'wait',
+            progress: 0,
+            speed: 0,
+            eta: Infinity,
+            msg: v.ok ? '' : v.msg,
+            oversize: file.size > MAX_FILE_MB * 1024 * 1024,
+            sha: '',
+            result: null,
+          });
+        });
+        render();
+      }
+
+      $('btnClear').onclick = () => {
+        if (running) return;
+        items = [];
+        render();
+      };
+
+      function pill(item) {
+        const map = {
+          wait: ['wait', 'في الانتظار'],
+          run: ['run', 'جارٍ'],
+          pause: ['pause', 'موقوف'],
+          done: ['done', 'تم'],
+          err: ['err', 'خطأ'],
+        };
+        const [cls, label] = map[item.status] || map.wait;
+        return `<span class="pill ${cls}">${label}</span>`;
+      }
+
+      function render() {
+        if (!items.length) {
+          queueEl.innerHTML = '<p class="muted">لا ملفات بعد.</p>';
+          $('btnStart').disabled = true;
+          return;
+        }
+        queueEl.innerHTML = items
+          .map(
+            (it, i) => `
+          <div class="item" data-i="${i}">
+            <div class="top">
+              <span class="name">${it.file.name}</span>
+              <span class="size">${formatBytes(it.file.size)} ${it.oversize ? '<b class="warn">· فوق 90 MB</b>' : ''}</span>
+              ${pill(it)}
+            </div>
+            <div class="bar"><i style="width:${(it.progress * 100).toFixed(1)}%"></i></div>
+            <div class="meta">
+              <span>${(it.progress * 100).toFixed(1)}%</span>
+              <span>${it.speed ? formatBytes(it.speed) + '/ث' : '—'}</span>
+              <span>${Number.isFinite(it.eta) && it.speed ? 'متبقي ' + formatDuration(it.eta) : ''}</span>
+              ${it.sha ? `<span class="hash">sha256:${it.sha.slice(0, 16)}…</span>` : ''}
+              ${it.result?.file?.id ? `<a class="link" href="https://drive.google.com/file/d/${it.result.file.id}/view" target="_blank" rel="noreferrer">فتح في درايف</a>` : ''}
+              ${it.msg ? `<span class="muted">${it.msg}</span>` : ''}
+            </div>
+          </div>`
+          )
+          .join('');
+        $('btnStart').disabled = running || items.every((i) => i.status === 'done');
+      }
+
+      function updateItem(it) {
+        const idx = items.indexOf(it);
+        const el = queueEl.querySelector(`[data-i="${idx}"]`);
+        if (!el) return render();
+        el.querySelector('.bar > i').style.width = `${(it.progress * 100).toFixed(1)}%`;
+        el.querySelector('.pill').outerHTML = pill(it);
+        const metas = el.querySelectorAll('.meta span, .meta a');
+        if (metas[0]) metas[0].textContent = `${(it.progress * 100).toFixed(1)}%`;
+        if (metas[1]) metas[1].textContent = it.speed ? formatBytes(it.speed) + '/ث' : '—';
+        if (metas[2]) metas[2].textContent = Number.isFinite(it.eta) && it.speed ? 'متبقي ' + formatDuration(it.eta) : '';
+      }
+
+      function saveOffset(name, off) {
+        offsets.set(name, off);
+        localStorage.setItem(LS_OFFSETS, JSON.stringify(Object.fromEntries(offsets)));
+      }
+
+      async function runOne(it, index) {
+        const url = sessionFor(it, index);
+        if (!url) {
+          it.status = 'err';
+          it.msg = 'لا توجد جلسة رفع لهذا الملف — الصق الرابط أولًا';
+          render();
+          return;
+        }
+        it.status = 'run';
+        it.msg = '';
+        render();
+
+        // استئناف: اسأل الخادم عن الإزاحة المؤكدة قبل البدء
+        let start = offsets.get(it.file.name) || 0;
+        try {
+          const server = await querySessionOffset(url);
+          if (typeof server === 'number' && server > 0 && server <= it.file.size) start = server;
+        } catch { /* الجلسة قد لا تدعم query — نكمل من المحفوظ */ }
+
+        try {
+          if ($('hash').checked && it.file.size <= 150 * 1024 * 1024) {
+            it.msg = 'حساب البصمة…';
+            render();
+            it.sha = await sha256Hex(it.file);
+            it.msg = '';
+          }
+          const result = await uploadBlob({
+            blob: it.file,
+            sessionUrl: url,
+            chunkSize: Number($('chunk').value),
+            startOffset: start,
+            signal: abort?.signal,
+            onProgress: (p) => {
+              it.progress = p.ratio;
+              it.speed = p.speed;
+              it.eta = p.eta;
+              updateItem(it);
+            },
+            onChunk: (c) => {
+              if (c.status === 'active') saveOffset(it.file.name, c.offset);
+            },
+          });
+          it.result = result;
+          it.status = 'done';
+          it.progress = 1;
+          it.eta = 0;
+          saveOffset(it.file.name, 0);
+          reportEl.value += csvLine(it.file, it.sha, result) + '\n';
+        } catch (e) {
+          if (e.name === 'AbortError') {
+            it.status = 'pause';
+            it.msg = 'أُوقف — اضغط «ابدأ الرفع» للاستئناف';
+          } else {
+            it.status = 'err';
+            it.msg = e.message;
+          }
+        }
+        render();
+      }
+
+      $('btnStart').onclick = async () => {
+        if (running) return;
+        running = true;
+        abort = new AbortController();
+        $('btnStart').disabled = true;
+        $('btnPause').disabled = false;
+        for (let i = 0; i < items.length; i += 1) {
+          const it = items[i];
+          if (it.status === 'done') continue;
+          if (abort?.signal.aborted) break;
+          await runOne(it, i);
+        }
+        running = false;
+        abort = null;
+        $('btnStart').disabled = false;
+        $('btnPause').disabled = true;
+        if (reportEl.value && navigator.clipboard) $('copyState').textContent = 'التقرير جاهز للنسخ';
+      };
+
+      $('btnPause').onclick = () => {
+        abort?.abort();
+        $('btnPause').disabled = true;
+      };
+
+      $('btnCopy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(reportEl.value);
+          $('copyState').textContent = 'نُسخ ✓';
+        } catch {
+          reportEl.select();
+          $('copyState').textContent = 'انسخ يدويًا (Ctrl+C)';
+        }
+      };
+
+      loadSessions();
+      render();
+    </script>
+  </body>
+</html>
