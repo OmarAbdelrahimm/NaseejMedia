@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نسيج — رفع مؤقت إلى بيئة العمل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{--ink:#101719;--ink2:#1a2427;--ivory:#f3e7d2;--gold:#d5a34b;--teal:#087c80;--ok:#2f9e6f;--err:#d9534f;--r:14px}
+      *{box-sizing:border-box}
+      body{margin:0;background:radial-gradient(120% 90% at 80% 0%,#16222400 0%,var(--ink) 60%),var(--ink);color:var(--ivory);font-family:'Cairo',system-ui,sans-serif;min-height:100vh;padding:26px 18px 60px}
+      .wrap{max-width:900px;margin:0 auto}
+      h1{font-size:23px;margin:0 0 4px;font-weight:800}
+      .sub{opacity:.6;font-size:13.5px;line-height:1.9;margin:4px 0 20px}
+      .card{background:linear-gradient(180deg,rgba(26,36,39,.96),rgba(16,23,25,.96));border:1px solid rgba(243,231,210,.1);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+      .card h2{font-size:14.5px;margin:0 0 12px;opacity:.9}
+      label{font-size:13px;opacity:.8}
+      input[type=text]{background:#0b1113;color:var(--ivory);border:1px solid rgba(243,231,210,.18);border-radius:10px;padding:11px 14px;font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.22em;text-align:center;width:200px;direction:ltr}
+      button{font-family:inherit;font-size:13.5px;font-weight:700;border-radius:10px;border:1px solid rgba(243,231,210,.18);background:#16201f;color:var(--ivory);padding:9px 16px;cursor:pointer;transition:.14s}
+      button:hover:not(:disabled){border-color:var(--gold)}
+      button.primary{background:var(--gold);color:#171207;border-color:transparent}
+      button:disabled{opacity:.35;cursor:not-allowed}
+      .drop{border:1.5px dashed rgba(213,163,75,.45);border-radius:var(--r);padding:28px 16px;text-align:center;cursor:pointer;background:rgba(213,163,75,.04);transition:.16s}
+      .drop.hot{border-color:var(--gold);background:rgba(213,163,75,.11)}
+      .drop strong{display:block;font-size:15px;margin-bottom:6px}
+      .muted{opacity:.58;font-size:12.5px;line-height:1.85}
+      .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+      .item{border:1px solid rgba(243,231,210,.1);border-radius:12px;padding:12px 14px;background:#0d1416;margin-bottom:10px}
+      .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+      .name{font-family:'IBM Plex Mono',monospace;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all}
+      .bar{height:7px;border-radius:99px;background:rgba(243,231,210,.1);overflow:hidden;margin:10px 0 8px}
+      .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .18s linear}
+      .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;opacity:.75;align-items:center}
+      .pill{border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700}
+      .pill.run{background:rgba(8,124,128,.28);color:#9fe4e6}.pill.done{background:rgba(47,158,111,.24);color:#8fe0bb}
+      .pill.err{background:rgba(217,83,79,.24);color:#ffb3b1}.pill.wait{background:rgba(243,231,210,.12)}
+      .pill.pause{background:rgba(213,163,75,.22);color:#f0cd93}
+      code{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:rgba(243,231,210,.08);padding:1px 6px;border-radius:5px;direction:ltr;display:inline-block}
+      .warn{color:#f0b7b5}.okc{color:#8fe0bb}
+      .hidden{display:none!important}
+      .note{font-size:12.5px;line-height:1.95;opacity:.68}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>نسيج <span style="color:var(--gold)">/</span> رفع مؤقت إلى بيئة العمل</h1>
+      <p class="sub">رفع مجزّأ قابل للاستكمال · الأجزاء تُخزَّن داخل مساحة العمل فقط · لا يُرسل شيء إلى GitHub أو أي خدمة خارجية.</p>
+
+      <!-- بوابة رمز الوصول -->
+      <div class="card" id="gate">
+        <h2>رمز الوصول المؤقت</h2>
+        <div class="row">
+          <input type="text" id="code" maxlength="12" placeholder="XXXXXXXX" autocomplete="off" spellcheck="false" />
+          <button class="primary" id="btnCode">دخول</button>
+          <span class="muted" id="gateMsg"></span>
+        </div>
+        <p class="note" style="margin-top:10px">الرمز يظهر في سجل تشغيل الخادم عندي، وصلاحيته تنتهي مع إيقاف الخادم. لا تشاركه.</p>
+      </div>
+
+      <!-- الواجهة الرئيسية -->
+      <div id="main" class="hidden">
+        <div class="card">
+          <h2>اختيار الملفات</h2>
+          <div class="drop" id="drop">
+            <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+            <span class="muted" id="limits">—</span>
+            <input type="file" id="picker" hidden multiple />
+          </div>
+          <div class="row" style="margin-top:12px">
+            <label class="muted"><input type="checkbox" id="hashChk" checked /> احسب SHA-256 في المتصفح (للملفات ≤ 1 GB)</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>الملفات</h2>
+          <div id="queue"><p class="muted">لا ملفات بعد.</p></div>
+        </div>
+
+        <div class="card">
+          <h2>تنبيهات لا تُتجاهل</h2>
+          <p class="note">
+            · <b>أبقِ هذه الصفحة مفتوحة</b> حتى يكتمل النقل ويظهر «تم + تحقق».<br />
+            · الملف يُجمَّع في مجلد عمل على الخادم باسمه، وإن وُجد اسم مشابه يُضاف إليه رقم — <b>لا كتابة فوق أي ملف</b>.<br />
+            · البصمة (SHA-256) تُثبت أن الملف لم يتغيّر أثناء النقل؛ وهي <b>لا تُثبت</b> مطابقته للأصل ما لم تكن لديك بصمة موثوقة من المصدر للمقارنة.<br />
+            · بعد اكتمال النقل والتحقق أوقفُ الخادم، فتنتهي صلاحية الرابط والرمز.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

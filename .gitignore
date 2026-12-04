@@ -45,3 +45,6 @@ Thumbs.db
 # Pre-authorized upload sessions (secrets) — never commit
 tools/drive_uploader/sessions.local.txt
 *.local.txt
+
+# Temporary upload staging (browser → workspace)
+uploads/
