@@ -104,7 +104,9 @@ def main() -> int:
     args = ap.parse_args()
 
     folder = Path(args.folder)
-    if folder.name in {"inbox", "assets", "Assets"} and folder.is_dir():
+    if args.episode:
+        ep_dir = ROOT / "episodes" / args.episode
+    elif folder.name in {"inbox", "assets", "Assets"} and folder.is_dir():
         ep_dir = folder.parent
     else:
         ep_dir = folder

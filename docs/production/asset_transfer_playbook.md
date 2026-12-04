@@ -34,6 +34,12 @@ list Drive P1 → download ≤100MB → python3 scripts/pickup_assets.py episode
 → إعادة تسمية قانونية + md5 + sha256 + مدة + تحديث assets_manifest.csv (wanted → verified)
 ```
 
+
+## 3-ب. القدرة المؤكدة: أنا أنزّل بنفسي (2026-12-04)
+`download_file` في موصّل Drive يحفظ الملف في مساحة العمل على المسار `google_drive/<الاسم>` ويعيد البيانات الوصفية فقط — أي أنني أستطيع سحب أي ملف **≤ 100 MB** دون أي أداة عند المالك.
+الاختبار: `EP01_b17.mp3` (164,781 B) نُزّل وقرأه `scripts/pickup_assets.py`.
+الإجراء عندي: `list Drive folder → download_file → python3 scripts/pickup_assets.py google_drive --episode EP-00N --apply`.
+
 ## 4. الملف الأكبر من 100 MB (الحالة التي أوقفتنا: A7 بحجم 186 MB)
 اختر واحدًا — كلها مقبولة:
 | الحل | كيف | ملاحظة |
