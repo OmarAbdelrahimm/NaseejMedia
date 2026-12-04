@@ -123,3 +123,22 @@ between clips. Validate before any production. The visual master plays
 - If a render fails on missing media, re-run `npm run render` (it re-stages public/ hardlinks).
 - If Chromium fails on libs, `scripts/lib/chromium.ts` re-extracts automatically.
 - If node_modules is absent, `npm install` restores the full toolchain.
+
+## 12. Session git safety (LEARNED THE HARD WAY, 2026-11-30)
+The sandbox re-clones the repo at `73f0b25` between some sessions, so a local commit
+made in an earlier turn can vanish from the local branch while `node_modules` resets too.
+The working tree survives; the local history may not.
+
+**Before any commit in a new session:**
+```bash
+git fetch origin arena/cd556d7e-naseejmedia
+git log --oneline -2 HEAD   # is your last commit still there?
+```
+If the remote is ahead and your HEAD sits on the base commit, re-attach your work
+without rewriting content:
+```bash
+git reset --soft origin/arena/cd556d7e-naseejmedia && git commit -m "…"
+```
+Never `git rebase` an add/add tree of the same files, and never force-push.
+Heavy media never lives in Git — it lives in Drive and is tracked by
+`episodes/<EP>/assets_manifest.csv` (see `docs/production/drive_persistence.md`).
