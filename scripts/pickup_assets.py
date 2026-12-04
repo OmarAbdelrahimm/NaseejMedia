@@ -215,7 +215,10 @@ def main() -> int:
         src = assigned[aid]
         target = folder / r["expected_filename"]
         if src != target:
-            if target.exists():
+            if src.suffix.lower() != target.suffix.lower():
+                print(f"  [!] امتداد مختلف ({src.suffix} ≠ {target.suffix}) — تُرك الاسم كما هو: {src.name}")
+                target = src
+            elif target.exists():
                 print(f"  [!] الهدف موجود مسبقًا: {target.name} — تخطّي {src.name}")
             else:
                 src.rename(target)
