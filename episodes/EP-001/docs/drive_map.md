@@ -97,3 +97,9 @@ Link: https://drive.google.com/file/d/1rQIErtobACicgHmiLaXWqDHwb-jkmmwz/view —
 - المنطق: `tools/drive_uploader/uploader.core.mjs` (بروتوكول Drive resumable: 256 KiB حد أدنى، استئناف بـ `query`، بصمة SHA-256)
 - اختبار: `node scripts/test/uploader.test.mjs` → **18/18 ناجح** (رفع كامل، انقطاع+استئناف، استئناف بعيد التحميل، جلسة منتهية)
 - الدليل: `docs/production/browser_chunked_upload.md`
+
+## قناة النقل النهائية (2026-11-30)
+1. **درايف من المتصفح** → `Assets/P1..P3` (الاسم غير مهم) — القناة الوحيدة القادرة على توصيل الملفات إليّ.
+2. عندي: `scripts/pickup_assets.py` يعرّف/يسمّي/يبصم/يحدّث manifest (`wanted → verified`).
+3. GitHub Releases: **مُلغاة** (المضيفان `uploads.github.com` و`release-assets.githubusercontent.com` محجوبان).
+4. أداة الرفع المحلية: اختيارية فقط (CORS). الدليل: `docs/production/asset_transfer_playbook.md`.
