@@ -12,6 +12,11 @@ Created 2026-11-30 via google_drive connector. All items are **private to the ow
 | NASEEJ/Episodes/EP-001 | `1SdthqdPJSKi0CjatGC1kCMwXKCRtRp_M` |
 | NASEEJ/Episodes/EP-001/Review | `1eNnTSoSrW0AunpKp2dFUvPP8tuVP8JcW` |
 | NASEEJ/Episodes/EP-001/Inbox | `1rhySlzdOGoF1YRnY6fV506w7uoRj5diY` |
+| NASEEJ/Episodes/EP-001/Assets | `1Yx6xdJxILxibi4sf8VfMtYvNNq23isU2` |
+| …/Assets/P1 | `1T-yto4hQ4gmXepigLmDVNclMC8DReqXB` |
+| …/Assets/P2 | `1Xi8spBjWFKn9OeemdZxtVW6QIcQb_aSa` |
+| …/Assets/P3 | `1AXPqZvgKfWLjFusXjsXCLg2AuUwZqapv` |
+| …/Docs | `1eoI6FDsEuK40DVCDobbNTWWMjwGtxGXG` |
 
 - **Review/** = outgoing review copies for the owner.
 - **Inbox/** = where the owner drops authorized third-party source files (per master directive).
@@ -61,3 +66,28 @@ Lessons for the request list: at ~1.1 Mbps a 1080p episode passes 100 MB at ~12 
 | NASEEJ_EP001_StyleProof_v1_REVIEW.mp4 (28.42 s, 1080p30, I=−13.85 LUFS / TP=−0.95 dBTP) | `1rQIErtobACicgHmiLaXWqDHwb-jkmmwz` | 9,502,142 B | `f823b0a761f3544abcec82b76925430c` |
 
 Link: https://drive.google.com/file/d/1rQIErtobACicgHmiLaXWqDHwb-jkmmwz/view — folder `Review/`, private, REVIEW ONLY.
+
+## الحفظ والاستئناف (2026-11-30)
+
+- **قاعدة واحدة:** كل أصل له صف في `episodes/EP-001/assets_manifest.csv` بحالته (`wanted → uploaded → verified → used`) وmd5 وحجم و`drive_file_id`.
+- **الأصول تصل إلى** `Assets/P1` (A1–A4) ثم `P2` (A5–A7) ثم `P3` (A8–A9) بالأسماء الحرفية `A1_Dupami_CT1.mp4` … وبحجم ≤ 90 MB.
+- **الوثائق** تُرفع إلى `Docs/` بعد كل معلم (سكربت معتمد، تغليف، مزج، رندر).
+- **الاستئناف في أي جلسة:** manifest → سرد المجلد على درايف → تنزيل الناقص فقط → `python3 scripts/check_assets.py EP-001 --repair` → متابعة من آخر `used`.
+- التفصيل الكامل: `docs/production/drive_persistence.md`.
+
+## دفعة الحفظ 2026-11-30 (Docs + Review)
+
+| الملف | Drive ID | المجلد |
+| --- | --- | --- |
+| script_ep001_v6_faceless.md | `1--MBIyBVb0ahHP-umtjWr-nuTxBqUtAs` | Docs |
+| asset_request_v4.md | `1CN8Zs75jVl4JKy8LMKjsgCCv6vV82-bm` | Docs |
+| assets_manifest.csv | `1IIupOy2C8WsjleLn9W-8McO3ktnpO5Xr` | Docs |
+| slate_10.md | `1mfKIQapWCDVOFNBHQikF3K_-PXrQnKjN` | Docs |
+| packaging_ep001.md | `1ENyo6-ECqJ4jRvNgdYiOVD1Q5muqUcBZ` | Docs |
+| plan_10day.md | `13tGxAiJtoUmSy5XlFF3JRg4yxGbkveI9` | Docs |
+| drive_persistence.md | `15-EGWkFYCLQnOam-MwEcUMqeR_94hIZ4` | Docs |
+| EP-001_H1_paper.png | `1Txc8z8nq_n-kLPorKYGpjw6HUnk6sEbx` | Review |
+| EP-001_H2_door.png | `18SIQ16sL9Fpubv6sxceAyzCrVyRovE6q` | Review |
+| EP-001_H3_crowd.png | `1nTlknEPxGPhYakU3h-6eRhuKzmD1bD8J` | Review |
+
+المجلدات: Assets `1Yx6xdJxILxibi4sf8VfMtYvNNq23isU2` · P1 `1T-yto4hQ4gmXepigLmDVNclMC8DReqXB` · P2 `1Xi8spBjWFKn9OeemdZxtVW6QIcQb_aSa` · P3 `1AXPqZvgKfWLjFusXjsXCLg2AuUwZqapv` · Docs `1eoI6FDsEuK40DVCDobbNTWWMjwGtxGXG`.
