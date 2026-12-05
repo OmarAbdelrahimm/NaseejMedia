@@ -6,6 +6,7 @@
 #   ./fetch_clip.sh audio <URL> <start> <end>  <OUT>      # صوت المقطع فقط (m4a)
 #   ./fetch_clip.sh full  <URL>                <OUT>      # الحلقة كاملة (صوت فقط)
 #   ./fetch_clip.sh subs  <URL>                <OUT>      # ملف الترجمة/النص فقط (KB)
+#   ./fetch_clip.sh probe <URL>                           # يعرض العنوان/القناة/المدة بلا تنزيل
 #
 # أمثلة:
 #   ./fetch_clip.sh clip  "https://youtu.be/5CtNTSwVSRo" 12:04 12:22 A3_Da7ee7_Plato
@@ -53,7 +54,10 @@ case "$MODE" in
   full|subs)
     [ $# -eq 3 ] || die "الاستخدام: $0 $MODE <URL> <OUT>"
     URL="$2"; OUT="$3" ;;
-  *) die "الوضع يجب أن يكون: clip | audio | full | subs" ;;
+  probe)
+    [ $# -eq 2 ] || die "الاستخدام: $0 probe <URL>"
+    URL="$2" ;;
+  *) die "الوضع يجب أن يكون: clip | audio | full | subs | probe" ;;
 esac
 
 # تحويل HH:MM:SS / MM:SS / ثوان إلى ثوانٍ
@@ -134,6 +138,25 @@ case "$MODE" in
     F=$(ls -t "${OUT}".srt 2>/dev/null | head -1) || die "لم يُنتج ملف ترجمة"
     ok "تم: $F ($(du -h "$F" | cut -f1))"
     echo "  ارفعه كما هو — نستخدمه للتحقق من النص الحرفي لكل اقتباس."
+    ;;
+  probe)
+    say "جلب البيانات الوصفية فقط (بلا تنزيل)…"
+    OUTP=$(yt-dlp --no-warnings --skip-download \
+      --print "%(id)s|%(title)s|%(channel)s|%(duration_string)s|%(upload_date)s|%(view_count)s" \
+      "$URL" 2>&1) || {
+        printf '%s\n' "$OUTP" | tail -3 >&2
+        die "تعذّر جلب البيانات (شبكة محجوبة أو رابط غير صالح)."
+      }
+    IFS='|' read -r ID TI CH DU DA VI <<< "$OUTP"
+    echo
+    echo "  المعرف  : $ID"
+    echo "  العنوان : $TI"
+    echo "  القناة  : $CH"
+    echo "  المدة   : $DU"
+    echo "  النشر   : $DA"
+    echo "  المشاهدات: $VI"
+    echo
+    ok "لو هذا هو الفيديو الصحيح، شغّل نمط subs ثم clip بنفس الرابط."
     ;;
 esac
 

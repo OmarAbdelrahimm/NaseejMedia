@@ -1,0 +1,10 @@
+# خطة الأصول الناقصة — عدّل الروابط في العمود السادس إن لزم، ثم:
+#   ./fetch_plan.sh
+# الصيغة: asset|mode|start|end|name|url      (mode = clip | audio | full)
+# ملاحظة: الروابط أدناه من الـ manifest وقديمة/غير مُتحقَّق منها من بيئتي (الشبكة محجوبة).
+#         السكربت يعرض probe أولًا ويطلب تأكيدك قبل أي تنزيل — صحّح الرابط إن اختلف.
+A1|full|||التفكير الواضح ج١|https://www.youtube.com/watch?v=zbjjngEcU_M
+A3|full|||الدحيح يقرأ أفلاطون|https://www.youtube.com/watch?v=5CtNTSwVSRo
+A5|audio|2:05:00|2:14:23|فنجان #282 الفلسفة ليست علمًا|https://www.youtube.com/watch?v=uAGhrtBIqzU
+A6|full|||الدحيح — الإخوان الفيثاغورثيون|https://www.youtube.com/watch?v=vpc7v3fDiTk
+A9|full|||التفكير الواضح ج٥|https://www.youtube.com/watch?v=hZ1paCOsp8s
